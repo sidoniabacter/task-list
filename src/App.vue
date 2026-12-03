@@ -1,14 +1,34 @@
 <script setup>
 import { ref } from "vue";
+import Ceas from "./Ceas.vue";
 const title = "Task List";
 // function login(event) {
 //   alert("Login button clicked!");
 // }
-const message = ref("Please login to continue.");
-console.log(message);
+const isAuthentificated = ref(false);
+
+const email = ref("");
+const password = ref("");
+const CREDENTIALS = {
+  email: "sidonia.bacter@gmail.com",
+  password: "1234",
+};
+
 function login(event) {
   event.preventDefault(); // Prevent the default form submission behavior
-  message.value = "Welcome! You have successfully logged in.";
+  // message.value = "Welcome! You have successfully logged in.";
+  if (
+    email.value === CREDENTIALS.email &&
+    password.value === CREDENTIALS.password
+  ) {
+    isAuthentificated.value = true;
+  } else {
+    isAuthentificated.value = false;
+  }
+}
+
+function writeEmail(event) {
+  email.value = event.target.value;
 }
 </script>
 
@@ -18,21 +38,39 @@ function login(event) {
        @submit="login" 
       class="w-full max-w-sm space-y-4 rounded-2xl bg-white p-8 shadow"
     > -->
-    <form class="w-full max-w-sm space-y-4 rounded-2xl bg-white p-8 shadow">
+    <form
+      v-if="!isAuthentificated"
+      class="w-full max-w-sm space-y-4 rounded-2xl bg-white p-8 shadow"
+    >
       <h1 class="text-2xl font-bold text-brand">
         <i class="bi bi-check2-square"></i> {{ title }} <br />
-        <span class="text-sm font-normal text-slate-500">
+        <!-- <span class="text-sm font-normal text-slate-500">
           {{ message }}
-        </span>
+        </span> -->
       </h1>
       <label class="block">
         E-mail
-        <input type="email" class="mt-1 w-full rounded-lg border px-3 py-2" />
+        <!-- <input
+          type="email"
+          @input="email = $event.target.value"
+          class="mt-1 w-full rounded-lg border px-3 py-2"
+        /> -->
+        <!-- <input
+          type="email"
+          @input="writeEmail ($event)"
+          class="mt-1 w-full rounded-lg border px-3 py-2"
+        /> -->
+        <input
+          type="email"
+          v-model="email"
+          class="mt-1 w-full rounded-lg border px-3 py-2"
+        />
       </label>
       <label class="block">
         Parolă
         <input
           type="password"
+          v-model="password"
           class="mt-1 w-full rounded-lg border px-3 py-2"
         />
       </label>
@@ -47,6 +85,15 @@ function login(event) {
         Intră
       </button>
     </form>
+    <Ceas v-else />
+
+    <br />
+    <button
+      @click="isAuthentificated = false"
+      class="w-full rounded-lg bg-brand py-2 font-semibold text-white"
+    >
+      Logout
+    </button>
   </main>
 </template>
 

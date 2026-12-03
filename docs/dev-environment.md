@@ -17,9 +17,12 @@ Din rădăcina proiectului, construiește imaginea și pornește containerul:
 docker compose up --build -d
 ```
 
-Portul 5173 este publicat la adresa http://localhost:5173. Aplicația este încă
-în lucru și `package.json` nu definește încă un script de server; pagina va fi
-disponibilă când serverul aplicației va porni în container pe portul 5173.
+Portul 5173 este publicat la adresa http://localhost:5173. Serverul de
+dezvoltare Vite pornește în container cu:
+
+```sh
+docker compose exec app yarn dev
+```
 
 ## Comenzi Yarn
 
