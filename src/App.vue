@@ -30,6 +30,8 @@ function login(event) {
 function writeEmail(event) {
   email.value = event.target.value;
 }
+
+const showPassword = ref(false);
 </script>
 
 <template>
@@ -68,11 +70,26 @@ function writeEmail(event) {
       </label>
       <label class="block">
         Parolă
-        <input
-          type="password"
-          v-model="password"
-          class="mt-1 w-full rounded-lg border px-3 py-2"
-        />
+        <div class="relative mt-1">
+          <input
+            :type="showPassword ? 'text' : 'password'"
+            v-model="password"
+            class="w-full rounded-lg border px-3 py-2 pr-10"
+          />
+          <button
+            type="button"
+            :aria-label="showPassword ? 'Ascunde parola' : 'Afișează parola'"
+            :aria-pressed="showPassword"
+            class="absolute inset-y-0 right-0 flex items-center px-3 text-slate-500 hover:text-slate-700"
+            @click="showPassword = !showPassword"
+          >
+            <i
+              aria-hidden="true"
+              class="bi"
+              :class="showPassword ? 'bi-eye-slash' : 'bi-eye'"
+            ></i>
+          </button>
+        </div>
       </label>
       <!-- <button
         type="submit"
