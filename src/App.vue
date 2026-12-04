@@ -3,8 +3,8 @@ import { ref } from "vue";
 import Ceas from "./Ceas.vue";
 
 const CREDENTIALS = {
-  email: "radu.crisan@emanuel.ro",
-  password: "123456",
+  email: "sidonia.bacter@emanuel.ro",
+  password: "1234",
 };
 
 const title = "Task List";
