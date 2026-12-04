@@ -3,8 +3,8 @@ import { ref } from "vue";
 import Ceas from "./Ceas.vue";
 
 const CREDENTIALS = {
-  email: "sidonia.bacter@emanuel.ro",
-  password: "1234",
+  email: "radu.crisan@emanuel.ro",
+  password: "123456",
 };
 
 const title = "Task List";
@@ -16,9 +16,9 @@ const password = ref("");
 // function login() {
 //     alert("Login clicked!")
 // }
-function login() {
+function login(event) {
   event.preventDefault();
-  if (!validateCredentials) return;
+  if (!validation()) return;
 
   if (
     email.value === CREDENTIALS.email &&
@@ -26,6 +26,7 @@ function login() {
   ) {
     isAuthenticate.value = true;
   } else {
+    error.value = "E-mail sau parolă incorecte.";
     isAuthenticate.value = false;
   }
 }
@@ -35,19 +36,20 @@ function writeEmail(event) {
 }
 
 const showPassword = ref(false);
-const error = ref(false);
 
-function Validation() {
-  if (
-    email.value === CREDENTIALS.email &&
-    password.value === CREDENTIALS.password
-  ) {
-    isAuthenticate.value = true;
-    error.value = false;
-  } else {
-    isAuthenticate.value = false;
-    error.value = true;
+const error = ref("");
+
+function validation() {
+  if (email.value === "" || password.value === "") {
+    error.value = "E-mail și parolă sunt obligatorii.";
+    return false;
   }
+  if (!email.value.includes("@")) {
+    error.value = "E-mail invalid.";
+    return false;
+  }
+  error.value = "";
+  return true;
 }
 </script>
 
