@@ -70,6 +70,11 @@ const showPassword = ref(false);
       </label>
       <label class="block">
         Parolă
+        <input
+          type="password"
+          v-model="password"
+          class="mt-1 w-full rounded-lg border px-3 py-2"
+        />
         <div class="relative mt-1">
           <input
             :type="showPassword ? 'text' : 'password'"
@@ -78,16 +83,10 @@ const showPassword = ref(false);
           />
           <button
             type="button"
-            :aria-label="showPassword ? 'Ascunde parola' : 'Afișează parola'"
-            :aria-pressed="showPassword"
-            class="absolute inset-y-0 right-0 flex items-center px-3 text-slate-500 hover:text-slate-700"
+            class="absolute inset-y-0 right-0 flex items-center px-3 text-slate-400"
             @click="showPassword = !showPassword"
           >
-            <i
-              aria-hidden="true"
-              class="bi"
-              :class="showPassword ? 'bi-eye-slash' : 'bi-eye'"
-            ></i>
+            <i :class="showPassword ? 'bi bi-eye' : 'bi bi-eye-slash'"></i>
           </button>
         </div>
       </label>
