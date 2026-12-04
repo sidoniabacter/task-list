@@ -16,8 +16,10 @@ const password = ref("");
 // function login() {
 //     alert("Login clicked!")
 // }
-function login(event) {
+function login() {
   event.preventDefault();
+  if (!validateCredentials) return;
+
   if (
     email.value === CREDENTIALS.email &&
     password.value === CREDENTIALS.password
@@ -33,6 +35,20 @@ function writeEmail(event) {
 }
 
 const showPassword = ref(false);
+const error = ref(false);
+
+function Validation() {
+  if (
+    email.value === CREDENTIALS.email &&
+    password.value === CREDENTIALS.password
+  ) {
+    isAuthenticate.value = true;
+    error.value = false;
+  } else {
+    isAuthenticate.value = false;
+    error.value = true;
+  }
+}
 </script>
 
 <template>
@@ -74,10 +90,11 @@ const showPassword = ref(false);
         </div>
       </label>
       <!-- <button type="submit" class="w-full rounded-lg bg-brand py-2 font-semibold text-white"> -->
+      <p v-if="error" class="text-sm text-red-500">{{ error }}</p>
       <button
-        class="w-full rounded bg-blue-700 py-2 text-white"
-        :disabled="email === ''"
+        @click="login"
         :class="{ 'opacity-50': email === '' }"
+        class="w-full rounded-lg bg-brand py-2 font-semibold text-white"
       >
         Intră
       </button>
