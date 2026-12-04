@@ -75,8 +75,9 @@ const showPassword = ref(false);
       </label>
       <!-- <button type="submit" class="w-full rounded-lg bg-brand py-2 font-semibold text-white"> -->
       <button
-        @click="login"
-        class="w-full rounded-lg bg-brand py-2 font-semibold text-white"
+        class="w-full rounded bg-blue-700 py-2 text-white"
+        :disabled="email === ''"
+        :class="{ 'opacity-50': email === '' }"
       >
         Intră
       </button>
