@@ -52,7 +52,7 @@ const showPassword = ref(false);
         <!-- <input type="email" @input="writeEmail($event)" class="mt-1 w-full rounded-lg border px-3 py-2" /> -->
         <input
           type="email"
-          v-model="email"
+          v-model.trim="email"
           class="mt-1 w-full rounded-lg border px-3 py-2"
         />
       </label>
